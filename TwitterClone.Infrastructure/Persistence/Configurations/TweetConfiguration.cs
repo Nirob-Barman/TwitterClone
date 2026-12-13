@@ -10,18 +10,10 @@ namespace TwitterClone.Infrastructure.Persistence.Configurations
         {
             builder.HasKey(t => t.Id);
 
-            builder.Property(t => t.UserId)
-                .IsRequired();
+            builder.Property(t => t.UserId).IsRequired();
+            builder.Property(t => t.Content).IsRequired();
 
-            builder.Property(t => t.Content)
-                .HasMaxLength(Tweet.MaxContentLength)
-                .IsRequired();
-
-            // A user can have many tweets.
-            builder.HasOne<User>()
-                .WithMany()
-                .HasForeignKey(t => t.UserId)
-                .OnDelete(DeleteBehavior.Cascade);
+            builder.HasOne(t => t.User).WithMany().HasForeignKey(t => t.UserId).IsRequired();
         }
     }
 }

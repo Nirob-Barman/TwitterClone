@@ -7,20 +7,24 @@ namespace TwitterClone.Infrastructure.Persistence
     {
         public TwitterCloneDbContext(DbContextOptions<TwitterCloneDbContext> options) : base(options)
         {
-            
+
         }
-        
-        public DbSet<User> Users => Set<User>();
-        public DbSet<Tweet> Tweets => Set<Tweet>();
-        public DbSet<Bookmark> Bookmarks => Set<Bookmark>();
-        public DbSet<Follow> Follows => Set<Follow>();
-        public DbSet<Like> Likes => Set<Like>();
-        public DbSet<Message> Messages => Set<Message>();
-        public DbSet<Notification> Notifications => Set<Notification>();
+
+        public DbSet<User> Users { get; set; }
+        public DbSet<Tweet> Tweets { get; set; }
+        public DbSet<Bookmark> Bookmarks { get; set; }
+        public DbSet<Follow> Follows { get; set; }
+        public DbSet<Like> Likes { get; set; }
+        public DbSet<Message> Messages { get; set; }
+        public DbSet<Notification> Notifications { get; set; }
         public DbSet<LikeNotification> LikeNotifications { get; set; }
 
         public DbSet<CommentNotification> CommentNotifications { get; set; }
         public DbSet<Retweet> Retweets => Set<Retweet>();
+        public DbSet<Role> Roles { get; set; }
+        public DbSet<Permission> Permissions { get; set; }
+        public DbSet<UserRole> UserRoles { get; set; }
+        public DbSet<RolePermission> RolePermissions { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

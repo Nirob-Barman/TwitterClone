@@ -1,4 +1,4 @@
-﻿
+
 namespace TwitterClone.Domain.Entities
 {
     public class Retweet : BaseEntity
@@ -28,6 +28,12 @@ namespace TwitterClone.Domain.Entities
         {
             get { return _comment; }
             set { _comment = value; }
+        }
+
+        public override string DescribeRecord()
+        {
+            var baseRecord = base.DescribeRecord();
+            return $"{baseRecord}, UserId: {UserId}, TweetId: {TweetId}, Comment: {Comment}";
         }
     }
 }

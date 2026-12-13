@@ -1,12 +1,12 @@
 ﻿namespace TwitterClone.Domain.Entities
 {
-    public class Tweet : BaseEntity
+    public class Tweet : BaseEntity, ILikeable
     {
         private Guid _userId;
         private string _content;
 
         public static int MaxContentLength = 200;
-
+        
         public Tweet(string content) : base(Guid.NewGuid())
         {
             _content = content;
@@ -23,6 +23,8 @@
             get { return _userId; }
             set { _userId = value; }
         }
+
+        public User User { get; set; }
 
         public string Content
         {

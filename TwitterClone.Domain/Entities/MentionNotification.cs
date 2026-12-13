@@ -1,5 +1,4 @@
-﻿
-namespace TwitterClone.Domain.Entities
+﻿namespace TwitterClone.Domain.Entities
 {
     public class MentionNotification : Notification
     {
@@ -9,7 +8,7 @@ namespace TwitterClone.Domain.Entities
         }
         public Guid MentionedByUserId { get; set; }
 
-
+        
         public override string DescribeRecord()
         {
             var baseRecord = base.DescribeRecord();

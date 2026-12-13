@@ -1,4 +1,5 @@
-﻿using TwitterClone.Application.Interfaces;
+﻿using Microsoft.EntityFrameworkCore;
+using TwitterClone.Application.Interfaces;
 using TwitterClone.Domain.Entities;
 using TwitterClone.Infrastructure.Persistence;
 
@@ -13,7 +14,7 @@ namespace TwitterClone.Infrastructure.Repositories
         {
             _context = context;
         }
-
+       
 
         public User AddUser(User user)
         {
@@ -47,7 +48,16 @@ namespace TwitterClone.Infrastructure.Repositories
 
         public User? GetUserById(Guid id)
         {
-            return _context.Users.SingleOrDefault(u => u.Id == id);
+            var userQueryable = _context.Users
+                .Include(u => u.UserRoles)
+                    .ThenInclude(ur => ur.Role)
+                        .ThenInclude(r => r.RolePermissions)
+                            .ThenInclude(rp => rp.Permission)
+                .Where(u => u.Id == id);
+
+            var queryString = userQueryable.ToQueryString();
+
+            return userQueryable.SingleOrDefault();
         }
 
         public List<User> GetUsers()
@@ -55,9 +65,31 @@ namespace TwitterClone.Infrastructure.Repositories
             return _context.Users.ToList();
         }
 
+        // IMPORTANT: Lazy Loading & Eager Loading
         public User? GetUserByEmail(string email)
         {
-            return _context.Users.SingleOrDefault(u => u.Email == email);
+            var userQueryable = _context.Users
+                .Include(u => u.UserRoles)
+                    .ThenInclude(ur => ur.Role)
+                        .ThenInclude(r => r.RolePermissions)
+                            .ThenInclude(rp => rp.Permission)
+                .Where(u => u.Email == email);
+
+            var queryString = userQueryable.ToQueryString();
+
+            return userQueryable.SingleOrDefault();
+
+        }
+        public void AddUserRole(UserRole userRole)
+        {
+            _context.UserRoles.Add(userRole);
+            _context.SaveChanges();
+        }
+
+        public void RemoveUserRole(UserRole userRole)
+        {
+            _context.UserRoles.Remove(userRole);
+            _context.SaveChanges();
         }
     }
 }

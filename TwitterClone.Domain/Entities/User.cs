@@ -1,7 +1,6 @@
-﻿
-namespace TwitterClone.Domain.Entities
+﻿namespace TwitterClone.Domain.Entities
 {
-    public class User : BaseEntity
+    public class User : BaseEntity, IFollowable, INotifiable
     {
         public User() : base(Guid.NewGuid())
         {
@@ -43,6 +42,12 @@ namespace TwitterClone.Domain.Entities
             get { return _passwordHash; }
             set { _passwordHash = value; }
         }
+
+        public string Username { get; set; } = string.Empty;
+        public string Bio { get; set; } = string.Empty;
+        public string? AvatarUrl { get; set; } = string.Empty;
+
+        public List<UserRole> UserRoles { get; set; } = new List<UserRole>();
 
         private List<Guid> _followers = new List<Guid>();
         private List<Guid> _inComingNotifications = new List<Guid>();
