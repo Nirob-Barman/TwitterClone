@@ -17,6 +17,9 @@ namespace TwitterClone.Infrastructure.Persistence
         public DbSet<Like> Likes => Set<Like>();
         public DbSet<Message> Messages => Set<Message>();
         public DbSet<Notification> Notifications => Set<Notification>();
+        public DbSet<LikeNotification> LikeNotifications { get; set; }
+
+        public DbSet<CommentNotification> CommentNotifications { get; set; }
         public DbSet<Retweet> Retweets => Set<Retweet>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
