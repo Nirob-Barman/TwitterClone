@@ -1,4 +1,4 @@
-﻿
+
 namespace TwitterClone.Domain.Entities
 {
     public sealed class SystemNotification : Notification

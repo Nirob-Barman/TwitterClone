@@ -4,11 +4,13 @@ namespace TwitterClone.Application.Interfaces
 {
     public interface IUserRepository
     {
-        List<User> GetUsers();
-        User? GetUserById(Guid id);
-        User? GetUserByEmail(string email);
         User AddUser(User user);
         User UpdateUser(User user);
         bool DeleteUser(User user);
+        User? GetUserById(Guid id);
+        List<User> GetUsers();
+        User? GetUserByEmail(string email);
+        void AddUserRole(UserRole userRole);
+        void RemoveUserRole(UserRole userRole);
     }
 }

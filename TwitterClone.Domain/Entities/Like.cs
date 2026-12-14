@@ -1,4 +1,4 @@
-﻿
+
 
 namespace TwitterClone.Domain.Entities
 {
@@ -22,6 +22,12 @@ namespace TwitterClone.Domain.Entities
         {
             get { return _tweetId; }
             set { _tweetId = value; }
+        }
+
+        public override string DescribeRecord()
+        {
+            var baseRecord = base.DescribeRecord();
+            return $"{baseRecord}, UserId: {UserId}, TweetId: {TweetId}";
         }
     }
 

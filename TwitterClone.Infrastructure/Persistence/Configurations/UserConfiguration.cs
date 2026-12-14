@@ -10,13 +10,17 @@ namespace TwitterClone.Infrastructure.Persistence.Configurations
         {
             builder.HasKey(u => u.Id);
 
-            builder.Property(u => u.FirstName).HasMaxLength(50).IsRequired();
-            builder.Property(u => u.LastName).HasMaxLength(50).IsRequired();
-            builder.Property(u => u.Email).HasMaxLength(256).IsRequired();
-            builder.Property(u => u.PhoneNumber).HasMaxLength(20);
+            builder.Property(u => u.FirstName).IsRequired();
+            builder.Property(u => u.LastName).IsRequired();
+            builder.Property(u => u.Email).IsRequired();
             builder.Property(u => u.PasswordHash).IsRequired();
+            builder.HasMany(u => u.UserRoles).WithOne(ur => ur.User)
+                .HasForeignKey(u => u.UserId);
 
-            // One account per email, enforced by the database too.
+            builder.Property(u => u.Username).IsRequired().HasMaxLength(15);
+            builder.Property(u => u.Bio).HasMaxLength(160);
+            builder.Property(u => u.AvatarUrl).HasMaxLength(200);
+
             builder.HasIndex(u => u.Email).IsUnique();
         }
     }

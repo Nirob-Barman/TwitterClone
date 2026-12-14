@@ -1,4 +1,3 @@
-﻿
 namespace TwitterClone.Application.Dtos
 {
     public class NotificationDto

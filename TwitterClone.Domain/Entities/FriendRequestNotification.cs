@@ -1,4 +1,4 @@
-﻿
+
 namespace TwitterClone.Domain.Entities
 {
     public sealed class FriendRequestNotification : Notification
@@ -18,7 +18,7 @@ namespace TwitterClone.Domain.Entities
         public override string DescribeRecord()
         {
             var baseRecord = base.DescribeRecord();
-            return $"{baseRecord} - RequestedByUserId: {RequestedByUserId}";
+            return $"{baseRecord}, RequestedByUserId: {RequestedByUserId}";
         }
 
         public override string GetMessage()

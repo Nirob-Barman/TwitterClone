@@ -1,4 +1,3 @@
-﻿
 namespace TwitterClone.Domain.Entities
 {
     public sealed class CommentNotification : Notification
@@ -18,7 +17,7 @@ namespace TwitterClone.Domain.Entities
         public override string DescribeRecord()
         {
             var baseRecord = base.DescribeRecord();
-            return $"{baseRecord} - CommentByUserId: {CommentByUserId}";
+            return $"{baseRecord}, CommentByUserId: {CommentByUserId}";
         }
 
         public override string GetMessage()

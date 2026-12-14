@@ -1,4 +1,4 @@
-﻿
+
 namespace TwitterClone.Domain.Entities
 {
     public abstract class Notification : BaseEntity
@@ -7,13 +7,13 @@ namespace TwitterClone.Domain.Entities
         private string _type;
         private string _message;
         private bool _isRead;
-
+        
 
         public Notification(string notificationType) : base(Guid.NewGuid())
         {
             _type = notificationType;
         }
-
+       
 
         public Guid UserId
         {
@@ -37,6 +37,11 @@ namespace TwitterClone.Domain.Entities
         {
             get { return _isRead; }
             set { _isRead = value; }
+        }
+
+        public string GetNotificationInfo()
+        {
+            return $"UserId: {_userId}, NotificationType: {_type}";
         }
 
         public abstract string GetMessage();
